@@ -1,0 +1,132 @@
+@font-face{font-family:Lalezar;font-weight:400;font-display:swap;src:url(../fonts/lalezar-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Lalezar;font-weight:400;font-display:swap;src:url(../fonts/lalezar-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cairo;font-weight:400;font-display:swap;src:url(../fonts/cairo-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:400;font-display:swap;src:url(../fonts/cairo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cairo;font-weight:700;font-display:swap;src:url(../fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:700;font-display:swap;src:url(../fonts/cairo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#10162b;--card:#1b2442;--line:#38467a;--text:#eef1ff;--mute:#9aa6d1;--gold:#ffcc33;--green:#3ddc84;--red:#ff5a6a;--blue:#4aa8ff}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,sans-serif;min-height:100vh;display:flex;flex-direction:column;touch-action:manipulation}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--card);border:3px solid var(--line);box-shadow:0 4px 0 #070a16;padding:9px 16px;cursor:pointer;font-weight:700}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #070a16}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:#1f8f55;border-color:var(--green)}
+button.sel{border-color:var(--gold);background:#3a3520}
+button.small{padding:5px 11px}
+input,select{background:#0b1022;border:3px solid var(--line);padding:8px;width:100%}
+#bar{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:4px solid var(--line);flex-wrap:wrap}
+.logo{font-size:18px}
+#wallet{margin-inline-start:auto;display:flex;gap:12px;font-weight:700;font-size:14px}
+.badge{font-size:12px;padding:3px 10px;border:2px solid;font-weight:700}
+.badge.off{color:var(--mute)}.badge.wait{color:var(--gold)}.badge.on{color:var(--green)}
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:16px}
+h2{margin:6px 0 12px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.card{background:var(--card);border:3px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px}
+button.card{text-align:start;align-items:flex-start}
+.card small,.mute{color:var(--mute);font-weight:400;font-size:13px;line-height:1.6}
+.ico{font-size:30px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.field{margin-bottom:14px}.field>label{display:block;margin-bottom:6px;color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px;border-bottom:2px solid var(--line);text-align:start}
+tr.me{background:#3a3520}
+#game{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px;gap:6px;user-select:none;-webkit-user-select:none}
+#hud{display:flex;width:100%;max-width:960px;justify-content:space-between;align-items:center;gap:8px}
+#score{font-weight:800;text-align:center;font-size:16px}
+#stage{position:relative;width:min(100%,960px,calc((100vh - 130px)*16/9));min-width:min(100%,320px)}
+#cv{width:100%;display:block;border:4px solid var(--line);direction:ltr;touch-action:none}
+#overlay p{white-space:pre-line}
+#overlay{position:absolute;inset:0;background:#080b18dd;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:10px;overflow:auto}
+#help{font-size:12px;color:var(--mute);text-align:center}
+#pads{display:none;width:100%;direction:ltr;justify-content:space-between;gap:8px}
+.pad{display:flex;justify-content:space-between;align-items:center;flex:1;gap:6px;touch-action:none}
+.joy{width:112px;height:112px;border-radius:50%;background:#ffffff14;border:3px solid var(--line);position:relative;touch-action:none;flex:none}
+.knob{position:absolute;width:46px;height:46px;border-radius:50%;background:var(--blue);left:30px;top:30px;pointer-events:none}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.btns button{width:62px;height:52px;padding:0;touch-action:none;font-size:13px}
+.btns button{border-radius:50%}
+.btns button:first-child{background:#8f2f3d}
+.two .joy{width:84px;height:84px}.two .knob{width:34px;height:34px;left:22px;top:22px}
+.two .btns button{width:44px;height:42px;font-size:11px}
+body.touch #pads{display:flex}
+body.touch #help{display:none}
+body.playing #bar,body.playing #foot{display:none}
+@media (orientation:landscape) and (max-height:560px){
+ body.touch #stage{width:min(100%,calc((100vh - 60px)*16/9))}
+ body.touch #pads{position:fixed;bottom:8px;left:8px;right:8px;width:auto;pointer-events:none;opacity:.75}
+ body.touch .joy,body.touch .btns{pointer-events:auto}
+}
+#toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:#000d;border:3px solid var(--gold);padding:10px 16px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:10px}
+.hero{width:100%;background:linear-gradient(135deg,#14532d,#1b2442);border-color:var(--gold);font-size:20px;margin-bottom:14px}
+.tools{margin-top:12px}.scroll{overflow-x:auto}.tname{font-size:13px;margin:0 4px}
+button:focus{outline:3px solid var(--gold);outline-offset:2px}
+#pads[data-mode=kicks] .btns button:nth-child(4){visibility:hidden}
+
+/* ---------- ستايل الشارع ---------- */
+:root{--bg:#14101f;--card:#221a36;--line:#4b3a72;--gold:#c6ff00;--green:#c6ff00}
+html{background:#14101f}
+body{font-family:Cairo,Tahoma,sans-serif;font-size:17px;background:repeating-linear-gradient(135deg,#ffffff05 0 2px,transparent 2px 14px),radial-gradient(circle at 80% -10%,#5b1f63,#14101f 60%) fixed}
+h2,.logo,.hero,button.card>span:nth-child(2),#score{font-family:Lalezar,Cairo,sans-serif;font-weight:400}
+h2{font-size:30px;margin:14px 0}
+main{max-width:1180px}
+.logo{font-size:34px;color:var(--gold);background:none;border:0;box-shadow:none;transform:rotate(-4deg);padding:0 12px}
+button{border-radius:4px 16px;border-width:2px;font-size:17px;padding:12px 20px;box-shadow:0 5px 0 #08060e;transition:transform .12s,border-color .12s}
+button:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+button.primary{background:var(--gold);border-color:var(--gold);color:#14101f}
+button.primary small{color:#14101f}
+button.hot{background:#ff3d8b;border-color:#ff3d8b;color:#fff}
+button.big{font-family:Lalezar,Cairo;font-size:26px;flex:1;min-width:220px}
+button.sel{border-color:var(--gold);background:#3b4a12;color:#fff}
+.card{border-radius:6px 22px;padding:18px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+button.card{min-height:150px;font-size:19px;background:linear-gradient(150deg,#2c2148,#1b142c)}
+button.card>span:nth-child(2){font-size:28px}
+.ico{font-size:44px}
+.hero{width:100%;background:linear-gradient(120deg,#3b4a12,#221a36 70%);border-color:var(--gold);min-height:120px}
+.poster{display:flex;flex-direction:column;gap:12px}
+.art{width:100%;height:auto;border:3px solid var(--gold);border-radius:8px 34px;display:block}
+.prev,.shirt{width:120px;height:140px;align-self:center}
+.prev{background:radial-gradient(circle at 50% 80%,#4b3a72,#171127);border-radius:6px 18px}
+#cv{border:3px solid var(--gold);border-radius:6px 18px;background:#000}
+#score{font-size:26px}#score .mute{font-family:Cairo;font-size:13px}
+#overlay h2{font-size:46px;color:var(--gold);transform:rotate(-3deg)}
+#help{font-size:14px}
+.btns button{font-size:14px;padding:0;transform:none}
+.two .btns button{font-size:11px}
+body.touch button:hover:not(:disabled){transform:none}
+@media (max-width:600px){h2{font-size:24px}.grid{grid-template-columns:1fr 1fr;gap:10px}button.card{padding:12px;min-height:130px}button.card>span:nth-child(2){font-size:22px}.logo{font-size:26px}}
+@media (orientation:landscape) and (max-height:560px){.art{height:52vh;object-fit:cover;object-position:center 60%}}
+
+/* ---------- اللعب بملء الشاشة ---------- */
+body.playing{overflow:hidden;min-height:0;background:#000}
+body.playing #game{position:fixed;inset:0;padding:0;gap:0;display:block;background:#000}
+body.playing #stage{position:absolute;inset:0;width:100%!important;min-width:0}
+body.playing #cv{width:100%;height:100%;border:0;border-radius:0}
+body.playing #hud{position:absolute;z-index:3;top:env(safe-area-inset-top);left:0;right:0;max-width:none;padding:6px 10px;pointer-events:none;align-items:flex-start}
+body.playing #hud button{pointer-events:auto;opacity:.85}
+body.playing #score{background:#000a;border-radius:4px 14px;padding:0 14px;font-size:22px;line-height:1.3}
+body.playing #score .mute{color:#fff;font-size:12px}
+.hudr{flex-wrap:nowrap;gap:5px}
+body.playing #help{display:none}
+body.playing #overlay{z-index:4}
+body.playing.touch #pads{position:absolute;z-index:2;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;width:auto;pointer-events:none;opacity:.72}
+body.touch .joy,body.touch .btns{pointer-events:auto}
+body.playing .btns{grid-template-columns:1fr 1fr 1fr}
+body.playing .btns button{width:58px;height:52px}
+body.playing .btns button:first-child{grid-column:auto}
+body.playing .two .btns button{width:40px;height:40px;font-size:10px}
+body.playing .two .joy{width:80px;height:80px}
+#pads[data-mode=kicks] .btns button:nth-child(5){visibility:hidden}
+@media (max-width:520px){body.playing .btns{grid-template-columns:1fr 1fr}body.playing .two .btns button{width:34px;height:34px;font-size:9px}body.playing .two .joy{width:70px;height:70px}body.playing #score{font-size:17px}.tname{display:none}}
+
+.color{height:46px;padding:2px;cursor:pointer}
+.hero.card{margin-bottom:14px}
+#say{position:absolute;z-index:3;bottom:64px;right:14px;max-width:min(46vw,430px);background:#000c;border-inline-start:4px solid var(--gold);padding:6px 12px;font-weight:700;font-size:15px;pointer-events:none}
+body.playing.touch #say{bottom:auto;top:calc(62px + env(safe-area-inset-top));right:8px;font-size:12px;max-width:42vw}
