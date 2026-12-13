@@ -1077,7 +1077,7 @@ function drawAtmosphere(m, focus){
   }
 }
 function drawRadar(m){
-  const F = m.F, w = 90, h = w*(F.b-F.y)/(F.r-F.x), x = VW/2-w/2, y = document.body.classList.contains('touch') ? 34 : VH-h-4;
+  const F = m.F, w = 90, h = w*(F.b-F.y)/(F.r-F.x), x = VW/2-w/2, y = document.body.classList.contains('touch') ? (VH > VW ? 76 : 34) : VH-h-4;
   ctx.save(); ctx.globalAlpha = .8;
   ctx.fillStyle = '#0008'; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#fff5'; ctx.lineWidth = .5; ctx.strokeRect(x, y, w, h); ctx.beginPath(); ctx.moveTo(VW/2, y); ctx.lineTo(VW/2, y+h); ctx.stroke();
   const at = (px, py) => [x + (px-F.x)/(F.r-F.x)*w, y + (py-F.y)/(F.b-F.y)*h];

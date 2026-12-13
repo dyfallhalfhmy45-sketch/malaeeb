@@ -130,3 +130,19 @@ body.playing .two .joy{width:80px;height:80px}
 .hero.card{margin-bottom:14px}
 #say{position:absolute;z-index:3;bottom:64px;right:14px;max-width:min(46vw,430px);background:#000c;border-inline-start:4px solid var(--gold);padding:6px 12px;font-weight:700;font-size:15px;pointer-events:none}
 body.playing.touch #say{bottom:auto;top:calc(62px + env(safe-area-inset-top));right:8px;font-size:12px;max-width:42vw}
+
+#intro{max-width:760px;margin:20px auto 0;padding:0 16px;line-height:1.8;color:var(--mute);font-size:15px}
+#intro h2{color:var(--text);font-size:22px}
+#intro a,#foot a{color:var(--gold)}
+#foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-bottom:6px;font-size:14px}
+#foot a{display:inline-block;padding:10px 2px}
+.logo{min-height:44px;min-width:44px}
+body.playing #intro{display:none}
+body.playing{touch-action:none;overscroll-behavior:none}
+/* الجوال بالطول: الملعب فوق وأزرار التحكم تحته بدون تغطية */
+@media (orientation:portrait){
+ body.playing.touch #stage{bottom:calc(196px + env(safe-area-inset-bottom))}
+ body.playing.touch #pads{opacity:1}
+ body.playing #toast{bottom:auto;top:40%}
+ body.playing.touch #say{top:calc(128px + env(safe-area-inset-top))}
+}

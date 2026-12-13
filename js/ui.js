@@ -46,6 +46,7 @@ const UI = {
   go(name, arg){
     this.current = name; this.arg = arg;
     const s = $('#screen'); s.replaceChildren(); this.screens[name].call(this, s, arg);
+    $('#intro').hidden = name !== 'home';
     const tabs = [['home','الرئيسية'],['club','ناديي'],['challenges','التحديات'],['online','أونلاين'],['look','المظهر'],['village','القرية والتحديات'],['shop','المتجر'],['board','التصنيف'],['profile','هويتي'],['guide','طريقة اللعب']];
     s.append(el('nav', {className:'tabs'}, ...tabs.map(([k, t]) => btn(t, () => this.go(k), k === name ? 'sel' : ''))));
     persist(); scrollTo(0, 0);
@@ -178,7 +179,7 @@ const UI = {
           SAVE = sanitizeSave(data); persist(); applyQuality(); toast('تم استيراد الحفظ'); this.go('profile');
         } catch (err) { toast('ملف الحفظ غير صالح'); }
       }});
-      s.append(el('h2', {}, 'هويتي'), field('الاسم', name), field('الدولة', country), field('رقم الهوية', el('b', {}, SAVE.id)),
+      s.append(el('h2', {}, 'هويتي'), field('الاسم', name), field('الدولة', country), field('معرّف اللاعب (داخل اللعبة فقط)', el('b', {}, SAVE.id)),
         el('div', {className:'row'},
           btn('تصدير الحفظ', () => {
             const a = el('a', {href:URL.createObjectURL(new Blob([JSON.stringify(SAVE)], {type:'application/json'})), download:`kora-${SAVE.id}.json`});
